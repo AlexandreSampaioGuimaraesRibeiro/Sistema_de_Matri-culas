@@ -1,0 +1,3 @@
+Coloque aqui as versoes dos diagramas UML (casos de uso e classes).
+Os diagramas Mermaid estao no README.md da raiz.
+Ao corrigir os modelos, salve a versao anterior (ex.: classes-v1.png) e a nova (classes-v2.png).
