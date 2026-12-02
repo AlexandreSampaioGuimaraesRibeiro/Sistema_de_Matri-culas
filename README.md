@@ -19,38 +19,7 @@ Sistema de matrículas para uma universidade.
 
 ## 2. Diagrama de Casos de Uso
 
-```mermaid
-flowchart LR
-  Aluno([Aluno])
-  Prof([Professor])
-  Sec([Secretaria])
-  Cob([Sistema de Cobranças])
-
-  subgraph Sistema de Matrículas
-    UC01((UC01 Autenticar))
-    UC02((UC02 Gerenciar cursos))
-    UC03((UC03 Gerenciar disciplinas))
-    UC04((UC04 Gerenciar professores))
-    UC05((UC05 Gerenciar alunos))
-    UC06((UC06 Gerar currículo do semestre))
-    UC07((UC07 Abrir/encerrar período de matrículas))
-    UC08((UC08 Matricular-se em disciplinas))
-    UC09((UC09 Cancelar matrícula))
-    UC10((UC10 Consultar minhas matrículas))
-    UC11((UC11 Consultar alunos da disciplina))
-    UC12((UC12 Processar fim do período))
-    UC13((UC13 Notificar cobrança))
-  end
-
-  Aluno --- UC01 & UC08 & UC09 & UC10
-  Prof --- UC01 & UC11
-  Sec --- UC01 & UC02 & UC03 & UC04 & UC05 & UC06 & UC07
-  UC07 -. include .-> UC12
-  UC08 -. include .-> UC13
-  UC13 --- Cob
-  UC08 -. include .-> UC01
-  UC09 -. include .-> UC01
-```
+![Casos de uso](docs/uml/casos-de-uso-v1.png)
 
 ---
 
@@ -100,93 +69,7 @@ flowchart LR
 
 ## 5. Diagrama de Classes
 
-```mermaid
-classDiagram
-  class Usuario {
-    <<abstract>>
-    -String id
-    -String nome
-    -String login
-    -String senhaHash
-    -Perfil perfil
-    +autenticar(senha, encoder) boolean
-  }
-  class Aluno {
-    -String numeroMatricula
-    -String cursoId
-    +matricular(ofertaId, tipo) Matricula
-    +cancelarMatricula(matriculaId) void
-    +consultarMatriculas(semestreId) List~Matricula~
-  }
-  class Professor {
-    -String departamento
-    +consultarAlunos(ofertaId) List~Aluno~
-  }
-  class Secretaria {
-    +gerarCurriculo(semestreId, disciplinaIds) void
-    +abrirPeriodo(semestreId) void
-    +encerrarPeriodo(semestreId) void
-  }
-  class Curso {
-    -String id
-    -String nome
-    -int creditos
-    -List~String~ disciplinaIds
-  }
-  class Disciplina {
-    -String id
-    -String codigo
-    -String nome
-    -int creditos
-    -String cursoId
-  }
-  class Semestre {
-    -String id
-    -int ano
-    -int periodo
-    -LocalDate inicioMatricula
-    -LocalDate fimMatricula
-    -StatusPeriodo status
-    +estaAberto() boolean
-  }
-  class OfertaDisciplina {
-    -String id
-    -String disciplinaId
-    -String semestreId
-    -String professorId
-    -int vagasMaximas = 60
-    -int minimoAlunos = 3
-    -int inscritos
-    -StatusOferta status
-    +temVaga() boolean
-    +atingiuMinimo() boolean
-  }
-  class Matricula {
-    -String id
-    -String alunoId
-    -String ofertaId
-    -String semestreId
-    -TipoMatricula tipo
-    -StatusMatricula status
-    -LocalDateTime data
-  }
-  class CobrancaService {
-    <<interface>>
-    +notificar(alunoId, semestreId, matriculas) void
-  }
-
-  Usuario <|-- Aluno
-  Usuario <|-- Professor
-  Usuario <|-- Secretaria
-  Curso "1" o-- "*" Disciplina
-  Aluno "*" --> "1" Curso
-  Semestre "1" *-- "*" OfertaDisciplina
-  OfertaDisciplina "*" --> "1" Disciplina
-  OfertaDisciplina "*" --> "1" Professor
-  Matricula "*" --> "1" Aluno
-  Matricula "*" --> "1" OfertaDisciplina
-  Aluno ..> CobrancaService : notifica
-```
+![Diagrama de classes](docs/uml/classes-v1.png)
 
 **Enums:** `Perfil {ALUNO, PROFESSOR, SECRETARIA}` · `TipoMatricula {OBRIGATORIA, OPTATIVA}` · `StatusMatricula {ATIVA, CANCELADA}` · `StatusOferta {ABERTA, LOTADA, ATIVA, CANCELADA}` · `StatusPeriodo {FECHADO, ABERTO, ENCERRADO}`
 
