@@ -1,10 +1,12 @@
 package com.universidade.matriculas.model;
 
+import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.Getter;
 import lombok.Setter;
 import java.util.List;
 
 @Getter @Setter
+@Document("usuarios")
 public class Aluno extends Usuario {
     private String numeroMatricula;
     private String cursoId;

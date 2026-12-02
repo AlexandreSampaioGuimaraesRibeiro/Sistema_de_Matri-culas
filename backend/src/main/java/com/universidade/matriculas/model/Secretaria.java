@@ -1,7 +1,9 @@
 package com.universidade.matriculas.model;
 
+import org.springframework.data.mongodb.core.mapping.Document;
 import java.util.List;
 
+@Document("usuarios")
 public class Secretaria extends Usuario {
 
     public Secretaria() { setPerfil(Perfil.SECRETARIA); }

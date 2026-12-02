@@ -2,6 +2,8 @@ package com.universidade.matriculas.service;
 
 import com.universidade.matriculas.dto.LoginRequest;
 import com.universidade.matriculas.dto.LoginResponse;
+import com.universidade.matriculas.exception.CredenciaisInvalidasException;
+import com.universidade.matriculas.model.Usuario;
 import com.universidade.matriculas.repository.UsuarioRepository;
 import com.universidade.matriculas.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,6 +22,9 @@ public class AuthService {
     }
 
     public LoginResponse login(LoginRequest req) {
-        throw new UnsupportedOperationException("TODO: buscar por login, validar senha (BCrypt) e gerar token");
+        // A mesma mensagem para "usuário não existe" e "senha errada", para não revelar quais logins existem.
+        Usuario u = usuarios.findByLogin(req.login()).orElseThrow(CredenciaisInvalidasException::new);
+        if (!u.autenticar(req.senha(), encoder)) throw new CredenciaisInvalidasException();
+        return new LoginResponse(jwt.gerarToken(u), u.getNome(), u.getPerfil());
     }
 }

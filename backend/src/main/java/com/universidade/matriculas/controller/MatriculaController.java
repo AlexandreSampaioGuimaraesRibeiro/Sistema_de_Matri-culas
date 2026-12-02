@@ -1,10 +1,12 @@
 package com.universidade.matriculas.controller;
 
 import com.universidade.matriculas.dto.MatriculaRequest;
+import com.universidade.matriculas.model.Aluno;
 import com.universidade.matriculas.model.Matricula;
 import com.universidade.matriculas.model.OfertaDisciplina;
 import com.universidade.matriculas.service.MatriculaService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -20,19 +22,18 @@ public class MatriculaController {
         return service.ofertasDoSemestre(semestreId);
     }
 
-    // TODO (Autenticação): obter o Aluno logado do SecurityContext em vez de null.
     @PostMapping("/matriculas")
-    public Matricula matricular(@Valid @RequestBody MatriculaRequest req) {
-        return service.matricular(null, req);
+    public Matricula matricular(@AuthenticationPrincipal Aluno aluno, @Valid @RequestBody MatriculaRequest req) {
+        return service.matricular(aluno, req);
     }
 
     @DeleteMapping("/matriculas/{id}")
-    public void cancelar(@PathVariable String id) {
-        service.cancelar(null, id);
+    public void cancelar(@AuthenticationPrincipal Aluno aluno, @PathVariable String id) {
+        service.cancelar(aluno, id);
     }
 
     @GetMapping("/matriculas/minhas")
-    public List<Matricula> minhas(@RequestParam String semestreId) {
-        return service.minhasMatriculas(null, semestreId);
+    public List<Matricula> minhas(@AuthenticationPrincipal Aluno aluno, @RequestParam String semestreId) {
+        return service.minhasMatriculas(aluno, semestreId);
     }
 }
